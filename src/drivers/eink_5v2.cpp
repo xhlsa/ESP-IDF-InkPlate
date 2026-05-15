@@ -348,7 +348,7 @@ Distributed as-is; no warranty is given.
     uint8_t *odata = d_memory_new->get_data();
 
     uint32_t n   = BITMAP_SIZE_1BIT * 2 - 1;
-    uint16_t pos = BITMAP_SIZE_1BIT - 1;
+    size_t pos = BITMAP_SIZE_1BIT - 1;
 
     for (int i = 0; i < HEIGHT; i++) {
       for (int j = 0; j < LINE_SIZE_1BIT; j++) {
