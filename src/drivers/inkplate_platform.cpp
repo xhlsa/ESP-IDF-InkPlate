@@ -122,7 +122,21 @@ void InkPlatePlatform::deep_sleep(gpio_num_t gpio_num, int level) {
     front_light.disable();
   #endif
 
+  // Ensure the e-ink power supply (TPS65186) is off before sleep.
+  // In normal use turn_off() is called at the end of every update(), but
+  // guard here in case deep_sleep() is reached from an unusual path.
+  e_ink.turn_off();
+
   sd_card.deepSleep();
+
+  // Isolate all output GPIOs driven by the 5V2 I2S e-ink bus so they
+  // cannot source or sink current through the panel circuitry in deep sleep.
+  #if INKPLATE_5V2
+    rtc_gpio_isolate(GPIO_NUM_0);
+    rtc_gpio_isolate(GPIO_NUM_2);
+    rtc_gpio_isolate(GPIO_NUM_32);
+    rtc_gpio_isolate(GPIO_NUM_33);
+  #endif
   rtc_gpio_isolate(GPIO_NUM_12);
 
   esp_deep_sleep_start();

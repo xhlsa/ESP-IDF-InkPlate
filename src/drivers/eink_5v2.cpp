@@ -50,9 +50,6 @@ Distributed as-is; no warranty is given.
   bool EInk5V2::setup() {
     if (initialized) return true;
 
-    esp_log_level_set(TAG, ESP_LOG_DEBUG);
-    esp_log_level_set("EInk", ESP_LOG_DEBUG);
-
     ESP_LOGD(TAG, "Initializing...");
 
     wire.setup();
